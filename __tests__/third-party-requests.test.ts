@@ -1,5 +1,9 @@
 /** @jest-environment node */
 
+// Why: every outside server the site contacts receives visitors' IP addresses. Under GDPR
+// that needs a legal basis and a privacy-policy entry (LG München, 3 O 17493/20, Google Fonts).
+// Fails when code adds an unlisted server, a banned tracking/font host, or an unnamed provider.
+
 import { describe, expect, it } from "@jest/globals";
 import { readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
