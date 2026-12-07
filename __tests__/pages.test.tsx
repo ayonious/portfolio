@@ -70,10 +70,11 @@ describe("site pages", () => {
     render(<AiPage />);
 
     expect(screen.getByRole("heading", { name: "AI" })).toBeTruthy();
-    expect(screen.getByText("AI-powered live travel recommendations")).toBeTruthy();
+    expect(screen.getByText("AI-assisted engineering automation")).toBeTruthy();
     expect(screen.getByText("Codex")).toBeTruthy();
     expect(screen.getByText("LLM product integration")).toBeTruthy();
     expect(screen.getByText("LlamaIndex")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "AI frameworks" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Fundamentals of Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
   });
 

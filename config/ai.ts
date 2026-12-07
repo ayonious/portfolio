@@ -19,6 +19,9 @@ export const aiTools = [
     name: "MCP servers",
     use: "Connecting AI assistants to tools, services, and repeatable engineering workflows.",
   },
+];
+
+export const aiFrameworks = [
   {
     name: "smolagents",
     use: "Building code-writing and tool-calling agents with Hugging Face models.",
@@ -45,12 +48,6 @@ export const aiCapabilities = [
 ];
 
 export const aiWork = [
-  {
-    title: "AI-powered live travel recommendations",
-    description:
-      "Incorporated LLM-powered recommendations into notification and timetable services delivering live travel information.",
-    scale: "Services handling about 20,000 requests per second",
-  },
   {
     title: "AI-assisted engineering automation",
     description:
