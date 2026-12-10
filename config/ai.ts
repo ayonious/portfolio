@@ -1,5 +1,9 @@
 export const aiTools = [
   {
+    name: "n8n",
+    use: "Building workflows with AI agents.",
+  },
+  {
     name: "Codex",
     use: "Agentic software development, repository changes, testing, and engineering workflows.",
   },

@@ -1,6 +1,7 @@
 import {
   siVuedotjs,
   siLangchain,
+  siN8n,
   siHuggingface,
   siStorybook,
   siVite,
@@ -91,6 +92,7 @@ import { MailIcon, WrenchIcon } from "./icons/SidebarIcons";
 const icons: Record<string, SimpleIcon> = {
   "Vue.js": siVuedotjs,
   LangChain: siLangchain,
+  n8n: siN8n,
   smolagents: siHuggingface,
   Adyen: siAdyen,
   Storybook: siStorybook,

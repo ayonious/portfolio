@@ -29,7 +29,7 @@ export const skillGroups = [
   },
   {
     title: "AI",
-    skills: ["Codex", "Claude Code", "Cursor", "ChatGPT", "MCP servers"],
+    skills: ["Codex", "Claude Code", "Cursor", "ChatGPT", "n8n", "MCP servers"],
   },
   {
     title: "Agentic frameworks",
