@@ -54,6 +54,7 @@ import {
   siCplusplus,
   siCursor,
   siCypress,
+  siTerraform,
   siDocker,
   siExpress,
   siGithub,
@@ -145,6 +146,7 @@ const icons: Record<string, SimpleIcon> = {
   "C++": siCplusplus,
   Cursor: siCursor,
   Cypress: siCypress,
+  Terraform: siTerraform,
   Docker: siDocker,
   "Express.js": siExpress,
   GitHub: siGithub,
@@ -183,7 +185,13 @@ const icons: Record<string, SimpleIcon> = {
   Yarn: siYarn,
 };
 
-export const brandNames = [...Object.keys(icons), "LinkedIn", "Slack API", "email login"];
+const awsSymbols: Record<string, string> = {
+  AWS: "M6 17a5 5 0 0 1-1-9.9 7 7 0 0 1 13.2-1A5.5 5.5 0 0 1 18 17Z",
+  "AWS Lambda": "M3 3h6l9 17h4M10 7 3 21h5l5-9",
+  "Amazon S3": "M3 5a9 2.5 0 1 0 18 0 9 2.5 0 1 0-18 0Zm0 0 3 15q6 4 12 0l3-15",
+};
+
+export const brandNames = [...Object.keys(icons), ...Object.keys(awsSymbols), "LinkedIn", "Slack API", "email login"];
 
 type BrandIconProps = {
   name: string;
@@ -191,6 +199,14 @@ type BrandIconProps = {
 };
 
 export default function BrandIcon({ name, className = "h-5 w-5" }: BrandIconProps) {
+  if (awsSymbols[name]) {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d={awsSymbols[name]} />
+      </svg>
+    );
+  }
+
   if (name === "Slack API") {
     return <WrenchIcon className={className} />;
   }

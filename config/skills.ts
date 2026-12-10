@@ -13,7 +13,7 @@ export const skillGroups = [
   },
   {
     title: "Cloud and infrastructure",
-    skills: ["Google Cloud", "Google Cloud Storage", "Docker", "Kubernetes"],
+    skills: ["Google Cloud", "Google Cloud Storage", "AWS", "AWS Lambda", "Amazon S3", "Terraform", "Docker", "Kubernetes"],
   },
   {
     title: "Mobile development",
