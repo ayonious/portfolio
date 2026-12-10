@@ -1,7 +1,7 @@
 export const skillGroups = [
   {
     title: "Languages",
-    skills: ["TypeScript", "JavaScript", "Java", "SQL", "PHP"],
+    skills: ["TypeScript", "JavaScript", "Java", "SQL", "PHP", "Python"],
   },
   {
     title: "Frameworks",
