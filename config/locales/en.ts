@@ -199,7 +199,6 @@ export const pageContent = {
     introduction:
       "I use AI as an engineering tool and build LLM-powered product experiences, automations, reusable skills, and tool integrations.",
     workTitle: "Production work",
-    toolsTitle: "Tools I use",
     frameworksTitle: "AI frameworks",
     capabilitiesTitle: "AI capabilities",
     learningTitle: "Courses and certifications",

@@ -1,6 +1,11 @@
 import BrandText from "../../components/BrandText";
 import PageHeader from "../../components/PageHeader";
-import { aiCapabilities, aiFrameworks, aiTools, aiWork } from "../../config/ai";
+import {
+  aiCapabilities,
+  aiFrameworks,
+  aiToolGroups,
+  aiWork,
+} from "../../config/ai";
 import { pageContent } from "../../config/siteContent";
 import { certifications } from "../../config/certifications";
 import CertificationItem from "../../components/certifications/CertificationItem";
@@ -33,14 +38,11 @@ export default function AiPage() {
         </div>
       </section>
 
-      {[
-        { title: pageContent.ai.toolsTitle, items: aiTools },
-        { title: pageContent.ai.frameworksTitle, items: aiFrameworks },
-      ].map(({ title, items }) => (
-        <section key={title} className="mt-14">
-          <h2 className="text-2xl font-bold">{title}</h2>
+      {aiToolGroups.map((group) => (
+        <section key={group.title} className="mt-14">
+          <h2 className="text-2xl font-bold">{group.title}</h2>
           <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-            {items.map((tool) => (
+            {group.items.map((tool) => (
               <div
                 key={tool.name}
                 className="border-b border-slate-200 p-5 last:border-b-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-6 dark:border-slate-700"
@@ -56,6 +58,27 @@ export default function AiPage() {
           </div>
         </section>
       ))}
+
+      <section className="mt-14">
+        <h2 className="text-2xl font-bold">
+          {pageContent.ai.frameworksTitle}
+        </h2>
+        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          {aiFrameworks.map((tool) => (
+            <div
+              key={tool.name}
+              className="border-b border-slate-200 p-5 last:border-b-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-6 dark:border-slate-700"
+            >
+              <h3 className="font-bold">
+                <BrandText text={tool.name} />
+              </h3>
+              <p className="mt-1 text-slate-600 sm:mt-0 dark:text-slate-300">
+                {tool.use}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-14">
         <h2 className="text-2xl font-bold">

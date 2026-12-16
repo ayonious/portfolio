@@ -1,27 +1,50 @@
-export const aiTools = [
+export const aiToolGroups = [
   {
-    name: "n8n",
-    use: "Building workflows with AI agents.",
+    title: "Coding agents & editors",
+    items: [
+      {
+        name: "Codex",
+        use: "Agentic software development, repository changes, testing, and engineering workflows.",
+      },
+      {
+        name: "Claude Code",
+        use: "Codebase exploration, implementation, refactoring, and technical analysis.",
+      },
+      {
+        name: "Cursor",
+        use: "AI-assisted coding and fast iteration inside the editor.",
+      },
+      {
+        name: "Antigravity",
+        use: "Agentic coding, multi-step workflows, and automated repository tasks.",
+      },
+    ],
   },
   {
-    name: "Codex",
-    use: "Agentic software development, repository changes, testing, and engineering workflows.",
+    title: "AI assistants",
+    items: [
+      {
+        name: "ChatGPT",
+        use: "Research, structured problem solving, documentation, and ideation.",
+      },
+      {
+        name: "Gemini",
+        use: "Multimodal reasoning, research, and fast synthesis across code and docs.",
+      },
+    ],
   },
   {
-    name: "Claude Code",
-    use: "Codebase exploration, implementation, refactoring, and technical analysis.",
-  },
-  {
-    name: "Cursor",
-    use: "AI-assisted coding and fast iteration inside the editor.",
-  },
-  {
-    name: "ChatGPT",
-    use: "Research, structured problem solving, documentation, and ideation.",
-  },
-  {
-    name: "MCP servers",
-    use: "Connecting AI assistants to tools, services, and repeatable engineering workflows.",
+    title: "Automation & integrations",
+    items: [
+      {
+        name: "n8n",
+        use: "Building workflows with AI agents.",
+      },
+      {
+        name: "MCP servers",
+        use: "Connecting AI assistants to tools, services, and repeatable engineering workflows.",
+      },
+    ],
   },
 ];
 

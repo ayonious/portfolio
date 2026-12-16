@@ -75,7 +75,7 @@ describe("site pages", () => {
     expect(screen.getByText("LLM product integration")).toBeTruthy();
     expect(screen.getByText("LlamaIndex")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "AI frameworks" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Fundamentals of Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
+    expect(screen.getByRole("link", { name: "Hugging Face AI Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
   });
 
   it("shows the blog introduction", () => {
@@ -107,7 +107,7 @@ describe("site pages", () => {
     expect(screen.queryByText("Completed")).toBeNull();
     expect(screen.queryByText("Awarded")).toBeNull();
     expect(screen.getByText("Result: 7th Place")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Fundamentals of Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
+    expect(screen.getByRole("link", { name: "Hugging Face AI Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
     for (const name of ["Education", "Certifications", "Courses", "Awards"]) {
       expect(screen.getByRole("region", { name })).toBeTruthy();
     }
