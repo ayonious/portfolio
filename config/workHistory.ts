@@ -78,4 +78,16 @@ export const workHistory: WorkHistoryEntry[] = [
       "Created more than 30 experiments running across millions of users per day to measure bookings, turnover, performance, and other business metrics.",
     ],
   },
+  {
+    company: "Independent University, Bangladesh (IUB)",
+    url: "https://www.iub.edu.bd/",
+    role: "Adjunct Faculty, Department of Computer Science and Engineering",
+    location: "Dhaka, Bangladesh",
+    start: "March 2015",
+    end: "July 2015",
+    highlights: [
+      "Taught algorithms and data structures to undergraduate students in programming training sessions.",
+      "Organized programming contests for BSc students.",
+    ],
+  },
 ];
