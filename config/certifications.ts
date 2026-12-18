@@ -25,11 +25,10 @@ export const certifications: Certification[] = [
   },
   {
     category: "course",
-    name: "Fundamentals of Agents",
+    name: "Hugging Face AI Agents",
     issuer: "Hugging Face",
-    issued: "22 November 2026",
+    issued: "December 2026",
     url: "https://huggingface.co/learn/agents-course",
-    description: "Completed Unit 1: Foundations of Agents in the Hugging Face Agents Course.",
     tags: ["AI", "Agents", "LLM"],
   },
   {

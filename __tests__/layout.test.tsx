@@ -45,7 +45,7 @@ describe("root layout", () => {
     expect(
       document.querySelector('a[href="https://github.com/ayonious"]')?.textContent,
     ).toBe("GitHub");
-    expect(document.querySelector('a[href="/about#contact"]')?.textContent).toBe(
+    expect(document.querySelector('a[href="/contact"]')?.textContent).toBe(
       "Mail",
     );
   });

@@ -21,28 +21,28 @@ export const privacyContent = {
   title: "Privacy policy",
   introduction:
     "This site does not use tracking cookies, analytics, or ads. This page explains what data is processed when you visit it or use the contact form.",
-  lastUpdated: "Last updated: November 17, 2026",
+  lastUpdated: "Last updated: December 18, 2026",
   sections: [
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Munich, Germany, is responsible for this website. You can contact me through this",
-      link: { href: "/about#contact", label: "form", suffix: "." },
+        "Nahiyan Kamal, Munich, Germany, is responsible for this website. You can contact me by email at contactnahiyan@duck.com or through the",
+      link: { href: "/contact", label: "contact form", suffix: "." },
     },
     {
       title: "Hosting by Vercel",
       description:
-        "Vercel Inc. hosts this site. When you open a page, your browser sends technical data such as your IP address, browser type, and the requested page. Vercel processes this data to deliver the site and keep it secure (legitimate interest, Art. 6(1)(f) GDPR). Vercel is based in the USA and participates in the EU-US Data Privacy Framework.",
+        "Vercel Inc. hosts this site. When you open a page, your browser sends technical data such as your IP address, browser type, and the requested page. Vercel processes this data to deliver the site and keep it secure (legitimate interest, Art. 6(1)(f) GDPR). These server logs are kept only for a short period and deleted according to Vercel's retention policy. Vercel is based in the USA and participates in the EU-US Data Privacy Framework.",
     },
     {
       title: "Contact form and Resend",
       description:
-        "If you send a message, your name, email address, and message are delivered to my inbox by Resend, an email service based in the USA. I use them only to reply to you (Art. 6(1)(b) and (f) GDPR) and delete them when the conversation is finished, unless I must keep them by law.",
+        "If you send a message, your name, email address, and message are delivered by Resend, an email service based in the USA, to my Gmail inbox, which Google stores. Resend and Google keep and delete their copies according to their own retention policies. Both Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses. I use your data only to reply to you (Art. 6(1)(b) and (f) GDPR) and delete it when the conversation is finished, unless I must keep it by law.",
     },
     {
       title: "Spam protection by Cloudflare Turnstile",
       description:
-        "The contact form uses Cloudflare Turnstile to block automated spam. When the form loads, Cloudflare processes your IP address and browser signals to check that you are human (legitimate interest, Art. 6(1)(f) GDPR). Cloudflare is based in the USA and participates in the EU-US Data Privacy Framework.",
+        "The contact form uses Cloudflare Turnstile to block automated spam. Only when you start filling in the form, Cloudflare processes your IP address and browser signals to check that you are human (legitimate interest, Art. 6(1)(f) GDPR). Cloudflare is based in the USA and participates in the EU-US Data Privacy Framework.",
     },
     {
       title: "Theme settings in your browser",
@@ -96,7 +96,7 @@ export const sidebarContent = {
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/nahiyan-k-0782743a",
     },
-    { label: "Mail", url: "/about#contact" },
+    { label: "Mail", url: "/contact" },
   ],
   footerCredit: "Made with ❤️ by Nahiyan",
   footerLinks: [{ href: "/privacy", label: "Privacy policy" }],
@@ -153,6 +153,7 @@ export const aboutContent = {
     verificationUnavailable:
       "The contact form verification is not configured yet.",
   },
+  contactLink: { label: "Contact me", href: "/contact" },
   profilesTitle: "Connect with me on other social platforms",
   profiles: [
     {
@@ -199,7 +200,6 @@ export const pageContent = {
     introduction:
       "I use AI as an engineering tool and build LLM-powered product experiences, automations, reusable skills, and tool integrations.",
     workTitle: "Production work",
-    toolsTitle: "Tools I use",
     frameworksTitle: "AI frameworks",
     capabilitiesTitle: "AI capabilities",
     learningTitle: "Courses and certifications",

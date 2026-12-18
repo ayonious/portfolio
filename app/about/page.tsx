@@ -2,7 +2,7 @@ import Image from "next/image";
 import InlineLink from "../../components/InlineLink";
 import { aboutContent } from "../../config/siteContent";
 import BrandIcon from "../../components/BrandIcon";
-import ContactForm from "../../components/about/ContactForm";
+import Button from "../../components/Button";
 
 export default function AboutPage() {
   return (
@@ -63,7 +63,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ContactForm />
+      <Button href={aboutContent.contactLink.href} className="mt-8">
+        {aboutContent.contactLink.label}
+      </Button>
     </div>
   );
 }

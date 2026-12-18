@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "@jest/globals";
 import HomePage from "../app/page";
 import AboutPage from "../app/about/page";
+import ContactPage from "../app/contact/page";
 import AboutThisSitePage from "../app/about-this-site/page";
 import AiPage from "../app/ai/page";
 import BlogPage from "../app/blog/page";
@@ -48,7 +49,14 @@ describe("site pages", () => {
 
     expect(screen.getByRole("heading", { name: "About me" })).toBeTruthy();
     expect(screen.getByText(/Senior Fullstack and AI Engineer/i)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Send me a message" })).toBeTruthy();
+    expect(screen.queryByLabelText("Message")).toBeNull();
+    expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/contact");
+  });
+
+  it("shows the contact form on its own page", () => {
+    render(<ContactPage />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Send me a message" })).toBeTruthy();
     expect(screen.getByLabelText("Name")).toBeTruthy();
     expect(screen.getByLabelText("Email")).toBeTruthy();
     expect(screen.getByLabelText("Message")).toBeTruthy();
@@ -75,7 +83,7 @@ describe("site pages", () => {
     expect(screen.getByText("LLM product integration")).toBeTruthy();
     expect(screen.getByText("LlamaIndex")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "AI frameworks" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Fundamentals of Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
+    expect(screen.getByRole("link", { name: "Hugging Face AI Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
   });
 
   it("shows the blog introduction", () => {
@@ -107,7 +115,7 @@ describe("site pages", () => {
     expect(screen.queryByText("Completed")).toBeNull();
     expect(screen.queryByText("Awarded")).toBeNull();
     expect(screen.getByText("Result: 7th Place")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Fundamentals of Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
+    expect(screen.getByRole("link", { name: "Hugging Face AI Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
     for (const name of ["Education", "Certifications", "Courses", "Awards"]) {
       expect(screen.getByRole("region", { name })).toBeTruthy();
     }

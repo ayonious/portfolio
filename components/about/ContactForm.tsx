@@ -14,6 +14,8 @@ export default function ContactForm() {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [status, setStatus] = useState<FormStatus>("idle");
   const [resetSignal, setResetSignal] = useState(0);
+  // Cloudflare is contacted only once the visitor starts using the form (§25 TDDDG).
+  const [verificationStarted, setVerificationStarted] = useState(false);
   const {
     register,
     handleSubmit,
@@ -56,10 +58,10 @@ export default function ContactForm() {
   }
 
   return (
-    <section id="contact" className="mt-14 max-w-2xl scroll-mt-8">
+    <section className="max-w-2xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl font-bold">{aboutContent.contactForm.title}</h2>
-        {siteKey && (
+        <h1 className="text-4xl font-bold tracking-tight">{aboutContent.contactForm.title}</h1>
+        {siteKey && verificationStarted && (
           <div className="w-full min-w-0 sm:w-[300px]">
             <TurnstileWidget
               siteKey={siteKey}
@@ -69,11 +71,16 @@ export default function ContactForm() {
           </div>
         )}
       </div>
-      <p className="mt-3 text-slate-600 dark:text-slate-300">
+      <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
         {aboutContent.contactForm.introduction}
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5" noValidate>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        onFocus={() => setVerificationStarted(true)}
+        className="mt-6 space-y-5"
+        noValidate
+      >
         <div>
           <label htmlFor="contact-name" className="text-sm font-semibold">
             {aboutContent.contactForm.nameLabel}

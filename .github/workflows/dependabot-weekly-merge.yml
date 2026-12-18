@@ -28,7 +28,7 @@ jobs:
         run: |
           set -uo pipefail
 
-          prs=$(gh pr list --author 'app/dependabot' --base master --state open \
+          prs=$(gh pr list --author 'app/dependabot' --base main --state open \
             --json number,title --jq '.[] | "\(.number)\t\(.title)"')
 
           if [ -z "$prs" ]; then

@@ -1,6 +1,5 @@
 import InlineLink from "../../components/InlineLink";
 import PageHeader from "../../components/PageHeader";
-import BrandText from "../../components/BrandText";
 import { privacyContent } from "../../config/siteContent";
 
 export default function PrivacyPage() {
@@ -16,10 +15,10 @@ export default function PrivacyPage() {
             className="grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8 dark:border-slate-700"
           >
             <h2 className="font-bold">
-              <BrandText text={section.title} />
+              {section.title}
             </h2>
             <p className="text-slate-600 dark:text-slate-300">
-              <BrandText text={section.description} />
+              {section.description}
               {section.link && (
                 <>
                   {" "}
