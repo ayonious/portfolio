@@ -26,8 +26,13 @@ export const privacyContent = {
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Munich, Germany, is responsible for this website. You can contact me by email at contact.nahiyan.umpire330@simplelogin.com, which SimpleLogin, a service of Proton AG, Switzerland, forwards to my inbox (Switzerland has an EU adequacy decision, Art. 45 GDPR), or through the",
+        "Nahiyan Kamal, Munich, Germany, is responsible for this website. Email: contact.nahiyan.umpire330@simplelogin.com, or use the",
       link: { href: "/contact", label: "contact form", suffix: "." },
+    },
+    {
+      title: "Email forwarding by SimpleLogin",
+      description:
+        "My email address is an alias from SimpleLogin, a service of Proton AG in Switzerland. Emails you send to it are forwarded to my personal inbox, so SimpleLogin processes your email address and message to deliver them (legitimate interest, Art. 6(1)(f) GDPR). Switzerland has an EU adequacy decision (Art. 45 GDPR).",
     },
     {
       title: "Hosting by Vercel",
