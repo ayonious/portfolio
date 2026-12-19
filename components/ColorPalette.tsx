@@ -7,9 +7,10 @@ function isAccent(value: string | null): value is Accent {
   return accentPalette.some((option) => option.value === value);
 }
 
-function applyAccent(accent: Accent) {
+// Persist only on an explicit choice, so nothing is stored before the visitor acts.
+function applyAccent(accent: Accent, persist = false) {
   document.documentElement.dataset.accent = accent;
-  window.localStorage.setItem("accent", accent);
+  if (persist) window.localStorage.setItem("accent", accent);
 }
 
 export default function ColorPalette() {
@@ -75,7 +76,7 @@ export default function ColorPalette() {
               title={option.name}
               onClick={() => {
                 setAccent(option.value);
-                applyAccent(option.value);
+                applyAccent(option.value, true);
                 setOpen(false);
               }}
               className="hover-lift flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
