@@ -153,7 +153,11 @@ export const aboutContent = {
     verificationUnavailable:
       "The contact form verification is not configured yet.",
   },
-  contactLink: { label: "Contact me", href: "/contact" },
+  contactCard: {
+    title: "Send me a message",
+    description: "Have an idea, question, or opportunity? Write to me through the contact form.",
+    href: "/contact",
+  },
   profilesTitle: "Connect with me on other social platforms",
   profiles: [
     {

@@ -50,7 +50,7 @@ describe("site pages", () => {
     expect(screen.getByRole("heading", { name: "About me" })).toBeTruthy();
     expect(screen.getByText(/Senior Fullstack and AI Engineer/i)).toBeTruthy();
     expect(screen.queryByLabelText("Message")).toBeNull();
-    expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: /^Send me a message/ })).toHaveAttribute("href", "/contact");
   });
 
   it("shows the contact form on its own page", () => {

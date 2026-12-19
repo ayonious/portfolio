@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import InlineLink from "../../components/InlineLink";
 import { aboutContent } from "../../config/siteContent";
 import BrandIcon from "../../components/BrandIcon";
-import Button from "../../components/Button";
+import { MailIcon } from "../../components/icons/SidebarIcons";
 
 export default function AboutPage() {
   return (
@@ -39,7 +40,21 @@ export default function AboutPage() {
         />
       </section>
 
-      <section className="mt-14 border-y border-slate-200 py-8 dark:border-slate-700">
+      <Link
+        href={aboutContent.contactCard.href}
+        className="mt-14 flex items-center gap-4 rounded-2xl border-2 border-[var(--accent)] p-5 no-underline transition-[color,translate] duration-200 ease-out hover:text-[var(--accent)] motion-safe:hover:translate-x-1 motion-safe:focus-visible:translate-x-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] motion-reduce:transition-none"
+      >
+        <MailIcon aria-hidden="true" className="h-8 w-8 shrink-0 text-[var(--accent)]" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-xl font-bold">{aboutContent.contactCard.title}</span>
+          <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">
+            {aboutContent.contactCard.description}
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-xl text-[var(--accent)]">→</span>
+      </Link>
+
+      <section className="mt-8 border-y border-slate-200 py-8 dark:border-slate-700">
         <h2 className="text-2xl font-bold">{aboutContent.profilesTitle}</h2>
         <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-700">
           {aboutContent.profiles.map((profile) => (
@@ -62,10 +77,6 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-
-      <Button href={aboutContent.contactLink.href} className="mt-8">
-        {aboutContent.contactLink.label}
-      </Button>
     </div>
   );
 }
