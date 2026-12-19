@@ -21,12 +21,12 @@ export const privacyContent = {
   title: "Privacy policy",
   introduction:
     "This site does not use tracking cookies, analytics, or ads. This page explains what data is processed when you visit it or use the contact form.",
-  lastUpdated: "Last updated: December 18, 2026",
+  lastUpdated: "Last updated: December 19, 2026",
   sections: [
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Munich, Germany, is responsible for this website. You can contact me by email at contactnahiyan@duck.com or through the",
+        "Nahiyan Kamal, Munich, Germany, is responsible for this website. You can contact me by email at contact.nahiyan.umpire330@simplelogin.com, which SimpleLogin, a service of Proton AG, Switzerland, forwards to my inbox (Switzerland has an EU adequacy decision, Art. 45 GDPR), or through the",
       link: { href: "/contact", label: "contact form", suffix: "." },
     },
     {
@@ -141,8 +141,6 @@ export const aboutContent = {
   },
   contactForm: {
     title: "Send me a message",
-    introduction:
-      "Have an idea, question, or opportunity to discuss? Send me a note and I’ll get back to you.",
     nameLabel: "Name",
     emailLabel: "Email",
     messageLabel: "Message",
@@ -155,7 +153,6 @@ export const aboutContent = {
   },
   contactCard: {
     title: "Send me a message",
-    description: "Have an idea, question, or opportunity? Write to me through the contact form.",
     href: "/contact",
   },
   profilesTitle: "Connect with me on other social platforms",

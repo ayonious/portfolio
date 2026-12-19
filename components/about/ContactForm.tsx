@@ -71,9 +71,6 @@ export default function ContactForm() {
           </div>
         )}
       </div>
-      <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-        {aboutContent.contactForm.introduction}
-      </p>
 
       <form
         onSubmit={handleSubmit(onSubmit)}
