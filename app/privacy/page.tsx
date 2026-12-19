@@ -12,13 +12,13 @@ export default function PrivacyPage() {
         {privacyContent.sections.map((section) => (
           <li
             key={section.title}
-            className="[overflow-wrap:anywhere] grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8 dark:border-slate-700"
+            className="[overflow-wrap:anywhere] grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4 dark:border-slate-700"
           >
             <h2 className="font-bold">
               {section.title}
             </h2>
             {section.details ? (
-              <dl className="grid gap-x-4 gap-y-2 text-slate-600 sm:grid-cols-[7rem_minmax(0,1fr)] dark:text-slate-300">
+              <dl className="grid gap-x-2 gap-y-2 text-slate-600 sm:grid-cols-[8rem_minmax(0,1fr)] dark:text-slate-300">
                 {section.details.map((detail) => (
                   <div key={detail.label} className="contents">
                     <dt className="font-semibold text-slate-800 dark:text-slate-100">{detail.label}</dt>

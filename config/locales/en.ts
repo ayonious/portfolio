@@ -76,7 +76,7 @@ export const privacyContent = {
     {
       title: "Theme settings in your browser",
       details: [
-        { label: "Purpose", value: "So the site remembers a theme or accent color you pick" },
+        { label: "Purpose", value: "To remember the theme and accent color you choose" },
         { label: "When", value: "Only after you click the theme or color button. Nothing is saved before that." },
         { label: "Where", value: "Your browser's local storage. This data never leaves your device." },
         { label: "Deletion", value: "You can clear it anytime in your browser settings." },
