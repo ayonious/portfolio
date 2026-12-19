@@ -42,6 +42,7 @@ describe("site pages", () => {
     expect(screen.getByText(/complain to a data protection authority\./)).toBeTruthy();
     expect(screen.getByText(privacyContent.lastUpdated)).toBeTruthy();
     expect(screen.queryByText(/BayLDA/)).toBeNull();
+    expect(screen.getAllByText("Legal basis")).toHaveLength(4);
   });
 
   it("describes the project on the about page", () => {

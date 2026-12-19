@@ -31,33 +31,66 @@ export const privacyContent = {
     },
     {
       title: "Email forwarding by SimpleLogin",
-      description:
-        "My email address is an alias from SimpleLogin, a service of Proton AG in Switzerland. Emails you send to it are forwarded to my personal inbox, so SimpleLogin processes your email address and message to deliver them (legitimate interest, Art. 6(1)(f) GDPR). Switzerland has an EU adequacy decision (Art. 45 GDPR).",
+      details: [
+        { label: "Provider", value: "SimpleLogin, a service of Proton AG, Switzerland" },
+        { label: "Purpose", value: "My contact email mentioned above is a SimpleLogin alias that forwards emails to my personal inbox." },
+        { label: "Data", value: "Your email address and your message" },
+        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
+        { label: "International transfers", value: "Switzerland has an EU adequacy decision (Art. 45 GDPR)." },
+      ],
     },
     {
       title: "Hosting by Vercel",
-      description:
-        "Vercel Inc. hosts this site. When you open a page, your browser sends technical data such as your IP address, browser type, and the requested page. Vercel processes this data to deliver the site and keep it secure (legitimate interest, Art. 6(1)(f) GDPR). These server logs are kept only for a short period and deleted according to Vercel's retention policy. Vercel is based in the USA and participates in the EU-US Data Privacy Framework.",
+      details: [
+        { label: "Provider", value: "Vercel Inc., USA" },
+        { label: "Purpose", value: "To deliver the site and keep it secure" },
+        { label: "Data", value: "Technical data your browser sends when you open a page, such as your IP address, browser type, and the requested page" },
+        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
+        { label: "Retention", value: "Server logs are kept only for a short period and deleted according to Vercel's retention policy." },
+        { label: "International transfers", value: "Vercel participates in the EU-US Data Privacy Framework." },
+      ],
     },
     {
       title: "Contact form and Resend",
-      description:
-        "If you send a message, your message and, if you provide them, your name and email address are delivered by Resend, an email service based in the USA, to my Gmail inbox, which Google stores. Resend and Google keep and delete their copies according to their own retention policies. Both Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses. I use your data only to reply to you (Art. 6(1)(b) and (f) GDPR) and delete it when the conversation is finished, unless I must keep it by law.",
+      details: [
+        { label: "Providers", value: "Vercel receives the form, Resend, an email service in the USA, delivers your message to my Gmail inbox, and Google stores it." },
+        { label: "Purpose", value: "To receive your message and reply to you" },
+        { label: "Data", value: "Your message and, if you provide them, your name and email address" },
+        { label: "Required", value: "Only the message. Name and email are optional, but without an email I cannot reply." },
+        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
+        { label: "Retention", value: "I delete your data when the conversation is finished, unless I must keep it by law. Resend and Google keep and delete their copies according to their own retention policies." },
+        { label: "International transfers", value: "Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses." },
+      ],
     },
     {
       title: "Spam protection by Cloudflare Turnstile",
-      description:
-        "The contact form uses Cloudflare Turnstile to block automated spam. Only when you click “Send message”, Cloudflare processes your IP address and browser signals to check that you are human (legitimate interest, Art. 6(1)(f) GDPR). Cloudflare is based in the USA and participates in the EU-US Data Privacy Framework.",
+      details: [
+        { label: "Provider", value: "Cloudflare, USA" },
+        { label: "Purpose", value: "To block automated spam on the contact form" },
+        { label: "When", value: "Only when you click “Send message”" },
+        { label: "Data", value: "Your IP address and browser signals, used to check that you are human. Cloudflare also uses these signals, as its own controller, to improve its bot detection." },
+        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
+        { label: "International transfers", value: "Cloudflare participates in the EU-US Data Privacy Framework." },
+      ],
     },
     {
       title: "Theme settings in your browser",
-      description:
-        "Your chosen theme and accent color are saved in your browser's local storage so the site remembers them. This data never leaves your device and you can clear it in your browser settings.",
+      details: [
+        { label: "Purpose", value: "So the site remembers a theme or accent color you pick" },
+        { label: "When", value: "Only after you click the theme or color button. Nothing is saved before that." },
+        { label: "Where", value: "Your browser's local storage. This data never leaves your device." },
+        { label: "Deletion", value: "You can clear it anytime in your browser settings." },
+      ],
     },
     {
       title: "Your rights",
       description:
-        "You have the right to access, correct, delete, or restrict the processing of your personal data, to object to processing, and to data portability. You can also complain to a data protection authority.",
+        "You have the right to access, correct, delete, or restrict the processing of your personal data, and to data portability where the legal conditions are met. You can also complain to a data protection authority.",
+    },
+    {
+      title: "Right to object",
+      description:
+        "You can object at any time, for reasons arising from your particular situation, to processing based on legitimate interest (Art. 21 GDPR). Just email me or use the contact form.",
     },
   ],
 };

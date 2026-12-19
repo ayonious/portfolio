@@ -5,9 +5,10 @@ import { MoonIcon, SunIcon } from "./icons/SidebarIcons";
 
 type Theme = "light" | "dark";
 
-function applyTheme(theme: Theme) {
+// Persist only on an explicit choice, so nothing is stored before the visitor acts.
+function applyTheme(theme: Theme, persist = false) {
   document.documentElement.classList.toggle("dark", theme === "dark");
-  window.localStorage.setItem("theme", theme);
+  if (persist) window.localStorage.setItem("theme", theme);
 }
 
 export default function ThemeToggle() {
@@ -30,7 +31,7 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
     setTheme(nextTheme);
-    applyTheme(nextTheme);
+    applyTheme(nextTheme, true);
   };
 
   const nextTheme = theme === "light" ? "dark" : "light";
