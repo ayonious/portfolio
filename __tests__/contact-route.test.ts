@@ -134,6 +134,27 @@ describe("contact API route", () => {
     expect(body.html).toContain("Hello &lt;script&gt;&amp;<br />This came from the portfolio.");
   });
 
+  it("delivers an anonymous message without a reply address", async () => {
+    const fetchMock = jest
+      .spyOn(global, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true }), { status: 200 }),
+      )
+      .mockResolvedValueOnce({ ok: true } as Response);
+
+    const response = await POST(
+      requestWith({ name: "", email: "", message: "Just saying hello!", turnstileToken: "verified-token" }),
+    );
+
+    expect(response.status).toBe(200);
+    const body = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+    expect(body).not.toHaveProperty("reply_to");
+    expect(body.subject).toBe("New portfolio contact: Anonymous visitor");
+    expect(body.text).toContain("Email: Not provided");
+    expect(body.text).toContain("cannot be answered");
+    expect(body.html).not.toContain("mailto:");
+  });
+
   it("rejects a token that Cloudflare marks as invalid", async () => {
     jest.spyOn(global, "fetch").mockResolvedValue(
       new Response(JSON.stringify({ success: false }), { status: 200 }),

@@ -26,8 +26,8 @@ export const privacyContent = {
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Munich, Germany, is responsible for this website. Email: contact.nahiyan.umpire330@simplelogin.com, or use the",
-      link: { href: "/contact", label: "contact form", suffix: "." },
+        "Nahiyan Kamal, Munich, Germany, is responsible for this website.\nEmail: contact.nahiyan.umpire330@simplelogin.com\nContact form:",
+      link: { href: "/contact", label: "Send me a message", suffix: "" },
     },
     {
       title: "Email forwarding by SimpleLogin",
@@ -42,12 +42,12 @@ export const privacyContent = {
     {
       title: "Contact form and Resend",
       description:
-        "If you send a message, your name, email address, and message are delivered by Resend, an email service based in the USA, to my Gmail inbox, which Google stores. Resend and Google keep and delete their copies according to their own retention policies. Both Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses. I use your data only to reply to you (Art. 6(1)(b) and (f) GDPR) and delete it when the conversation is finished, unless I must keep it by law.",
+        "If you send a message, your message and, if you provide them, your name and email address are delivered by Resend, an email service based in the USA, to my Gmail inbox, which Google stores. Resend and Google keep and delete their copies according to their own retention policies. Both Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses. I use your data only to reply to you (Art. 6(1)(b) and (f) GDPR) and delete it when the conversation is finished, unless I must keep it by law.",
     },
     {
       title: "Spam protection by Cloudflare Turnstile",
       description:
-        "The contact form uses Cloudflare Turnstile to block automated spam. Only when you start filling in the form, Cloudflare processes your IP address and browser signals to check that you are human (legitimate interest, Art. 6(1)(f) GDPR). Cloudflare is based in the USA and participates in the EU-US Data Privacy Framework.",
+        "The contact form uses Cloudflare Turnstile to block automated spam. Only when you click “Send message”, Cloudflare processes your IP address and browser signals to check that you are human (legitimate interest, Art. 6(1)(f) GDPR). Cloudflare is based in the USA and participates in the EU-US Data Privacy Framework.",
     },
     {
       title: "Theme settings in your browser",
@@ -146,13 +146,17 @@ export const aboutContent = {
   },
   contactForm: {
     title: "Send me a message",
-    nameLabel: "Name",
-    emailLabel: "Email",
+    nameLabel: "Name (optional)",
+    emailLabel: "Email (required only if you want me to reach out to you)",
     messageLabel: "Message",
     submitLabel: "Send message",
+    verifyingLabel: "Checking…",
     sendingLabel: "Sending…",
     successMessage: "Thanks — your message has been sent.",
     errorMessage: "Your message could not be sent. Please try again.",
+    verificationNotice:
+      "When you click “Send message”, Cloudflare Turnstile checks that you are not a bot. Details in the",
+    privacyLinkLabel: "privacy policy",
     verificationUnavailable:
       "The contact form verification is not configured yet.",
   },

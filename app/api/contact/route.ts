@@ -17,23 +17,25 @@ function escapeHtml(value: string) {
 }
 
 function buildEmailBody(name: string, email: string, message: string) {
-  const safeName = escapeHtml(name);
+  const safeName = escapeHtml(name || contactEmailContent.anonymousName);
   const safeEmail = escapeHtml(email);
+  const shownEmail = email || contactEmailContent.notProvided;
+  const hint = email ? contactEmailContent.replyHint : contactEmailContent.noReplyHint;
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
   return {
-    text: `${contactEmailContent.heading}\n\n${contactEmailContent.introduction}\n\n${contactEmailContent.nameLabel}: ${name}\n${contactEmailContent.emailLabel}: ${email}\n\n${contactEmailContent.messageLabel}:\n${message}\n\n${contactEmailContent.replyHint}`,
+    text: `${contactEmailContent.heading}\n\n${contactEmailContent.introduction}\n\n${contactEmailContent.nameLabel}: ${name || contactEmailContent.anonymousName}\n${contactEmailContent.emailLabel}: ${shownEmail}\n\n${contactEmailContent.messageLabel}:\n${message}\n\n${hint}`,
     html: `
       <div style="font-family: Arial, sans-serif; color: #253047; line-height: 1.6; max-width: 640px; margin: 0 auto;">
         <h1 style="font-size: 24px; margin-bottom: 12px;">${contactEmailContent.heading}</h1>
         <p style="color: #5f6878;">${contactEmailContent.introduction}</p>
         <div style="background: #f6f7f9; border-radius: 12px; padding: 20px; margin: 24px 0;">
           <p style="margin: 0 0 8px;"><strong>${contactEmailContent.nameLabel}:</strong> ${safeName}</p>
-          <p style="margin: 0;"><strong>${contactEmailContent.emailLabel}:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+          <p style="margin: 0;"><strong>${contactEmailContent.emailLabel}:</strong> ${email ? `<a href="mailto:${safeEmail}">${safeEmail}</a>` : contactEmailContent.notProvided}</p>
         </div>
         <h2 style="font-size: 18px; margin-bottom: 8px;">${contactEmailContent.messageLabel}</h2>
         <div style="border-left: 4px solid #253047; padding: 4px 0 4px 16px;">${safeMessage}</div>
-        <p style="color: #5f6878; font-size: 14px; margin-top: 28px;">${contactEmailContent.replyHint}</p>
+        <p style="color: #5f6878; font-size: 14px; margin-top: 28px;">${hint}</p>
       </div>
     `,
   };
@@ -101,8 +103,8 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: fromEmail,
       to: [contactEmail],
-      reply_to: email,
-      subject: `${contactEmailContent.subjectPrefix}: ${name}`,
+      ...(email && { reply_to: email }),
+      subject: `${contactEmailContent.subjectPrefix}: ${name || contactEmailContent.anonymousName}`,
       text: emailBody.text,
       html: emailBody.html,
     }),

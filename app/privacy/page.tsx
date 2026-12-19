@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             <h2 className="font-bold">
               {section.title}
             </h2>
-            <p className="text-slate-600 dark:text-slate-300">
+            <p className="whitespace-pre-line text-slate-600 dark:text-slate-300">
               {section.description}
               {section.link && (
                 <>

@@ -1,83 +1,93 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { contactSchema, ContactFormData } from "../../config/contactSchema";
 import { aboutContent } from "../../config/siteContent";
 import Button from "../Button";
+import InlineLink from "../InlineLink";
 import TurnstileWidget from "./TurnstileWidget";
 
 type FormStatus = "idle" | "success" | "error";
+type FormPhase = "idle" | "verifying" | "sending";
+type MessageFields = Omit<ContactFormData, "turnstileToken">;
+
+const messageSchema = contactSchema.omit({ turnstileToken: true });
 
 export default function ContactForm() {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [phase, setPhase] = useState<FormPhase>("idle");
   const [resetSignal, setResetSignal] = useState(0);
-  // Cloudflare is contacted only once the visitor starts using the form (§25 TDDDG).
+  // Cloudflare is contacted only after the visitor clicks Send (§25 TDDDG).
   const [verificationStarted, setVerificationStarted] = useState(false);
+  const pendingRef = useRef<MessageFields | null>(null);
+  const tokenRef = useRef("");
   const {
     register,
     handleSubmit,
     reset,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", message: "", turnstileToken: "" },
+    formState: { errors },
+  } = useForm<MessageFields>({
+    resolver: zodResolver(messageSchema),
+    defaultValues: { name: "", email: "", message: "" },
   });
 
-  function setTurnstileToken(token: string) {
-    setValue("turnstileToken", token, { shouldValidate: true });
-  }
-
-  function resetTurnstile() {
-    setValue("turnstileToken", "");
-    setResetSignal((current) => current + 1);
-  }
-
-  async function onSubmit(values: ContactFormData) {
-    setStatus("idle");
+  async function send(values: MessageFields, turnstileToken: string) {
+    pendingRef.current = null;
+    setPhase("sending");
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken }),
       });
 
       if (!response.ok) throw new Error("Contact request failed");
 
       reset();
-      resetTurnstile();
       setStatus("success");
     } catch {
-      resetTurnstile();
+      setStatus("error");
+    } finally {
+      // Turnstile tokens are single-use, so get a fresh one for the next message.
+      tokenRef.current = "";
+      setResetSignal((current) => current + 1);
+      setPhase("idle");
+    }
+  }
+
+  function handleToken(token: string) {
+    tokenRef.current = token;
+    if (token && pendingRef.current) {
+      void send(pendingRef.current, token);
+    } else if (!token && pendingRef.current) {
+      pendingRef.current = null;
+      setPhase("idle");
       setStatus("error");
     }
   }
 
+  function onSubmit(values: MessageFields) {
+    setStatus("idle");
+    if (tokenRef.current) {
+      void send(values, tokenRef.current);
+      return;
+    }
+    pendingRef.current = values;
+    setPhase("verifying");
+    setVerificationStarted(true);
+  }
+
+  const busy = phase !== "idle";
+
   return (
     <section className="max-w-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-4xl font-bold tracking-tight">{aboutContent.contactForm.title}</h1>
-        {siteKey && verificationStarted && (
-          <div className="w-full min-w-0 sm:w-[300px]">
-            <TurnstileWidget
-              siteKey={siteKey}
-              resetSignal={resetSignal}
-              onTokenChange={setTurnstileToken}
-            />
-          </div>
-        )}
-      </div>
+      <h1 className="text-4xl font-bold tracking-tight">{aboutContent.contactForm.title}</h1>
 
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        onFocus={() => setVerificationStarted(true)}
-        className="mt-6 space-y-5"
-        noValidate
-      >
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5" noValidate>
         <div>
           <label htmlFor="contact-name" className="text-sm font-semibold">
             {aboutContent.contactForm.nameLabel}
@@ -131,25 +141,34 @@ export default function ContactForm() {
           )}
         </div>
 
-        <input type="hidden" {...register("turnstileToken")} />
         {!siteKey && (
           <p className="text-sm text-amber-700 dark:text-amber-300">
             {aboutContent.contactForm.verificationUnavailable}
           </p>
         )}
-        {errors.turnstileToken && (
-          <p className="text-sm text-red-700 dark:text-red-300">
-            {errors.turnstileToken.message}
-          </p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          {aboutContent.contactForm.verificationNotice}{" "}
+          <InlineLink href="/privacy" className="underline underline-offset-4">
+            {aboutContent.contactForm.privacyLinkLabel}
+          </InlineLink>
+          .
+        </p>
+        {siteKey && verificationStarted && (
+          <div className="w-full min-w-0 sm:w-[300px]">
+            <TurnstileWidget
+              siteKey={siteKey}
+              resetSignal={resetSignal}
+              onTokenChange={handleToken}
+            />
+          </div>
         )}
 
-        <Button
-          type="submit"
-          disabled={isSubmitting || !siteKey}
-        >
-          {isSubmitting
-            ? aboutContent.contactForm.sendingLabel
-            : aboutContent.contactForm.submitLabel}
+        <Button type="submit" disabled={busy || !siteKey}>
+          {phase === "verifying"
+            ? aboutContent.contactForm.verifyingLabel
+            : phase === "sending"
+              ? aboutContent.contactForm.sendingLabel
+              : aboutContent.contactForm.submitLabel}
         </Button>
 
         {status === "success" && (

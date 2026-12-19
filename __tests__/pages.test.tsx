@@ -57,8 +57,8 @@ describe("site pages", () => {
     render(<ContactPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Send me a message" })).toBeTruthy();
-    expect(screen.getByLabelText("Name")).toBeTruthy();
-    expect(screen.getByLabelText("Email")).toBeTruthy();
+    expect(screen.getByLabelText(/^Name/)).toBeTruthy();
+    expect(screen.getByLabelText(/^Email/)).toBeTruthy();
     expect(screen.getByLabelText("Message")).toBeTruthy();
   });
 

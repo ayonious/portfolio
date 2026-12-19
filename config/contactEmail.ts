@@ -7,4 +7,7 @@ export const contactEmailContent = {
   emailLabel: "Email",
   messageLabel: "Message",
   replyHint: "Reply to this email to respond directly to the sender.",
+  anonymousName: "Anonymous visitor",
+  notProvided: "Not provided",
+  noReplyHint: "The sender left no email address, so this message cannot be answered.",
 } as const;
