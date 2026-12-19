@@ -153,23 +153,24 @@ export default function ContactForm() {
           </InlineLink>
           .
         </p>
-        {siteKey && verificationStarted && (
-          <div className="w-full min-w-0 sm:w-[300px]">
-            <TurnstileWidget
-              siteKey={siteKey}
-              resetSignal={resetSignal}
-              onTokenChange={handleToken}
-            />
-          </div>
-        )}
-
-        <Button type="submit" disabled={busy || !siteKey}>
-          {phase === "verifying"
-            ? aboutContent.contactForm.verifyingLabel
-            : phase === "sending"
-              ? aboutContent.contactForm.sendingLabel
-              : aboutContent.contactForm.submitLabel}
-        </Button>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button type="submit" disabled={busy || !siteKey}>
+            {phase === "verifying"
+              ? aboutContent.contactForm.verifyingLabel
+              : phase === "sending"
+                ? aboutContent.contactForm.sendingLabel
+                : aboutContent.contactForm.submitLabel}
+          </Button>
+          {siteKey && verificationStarted && (
+            <div className="w-full min-w-0 sm:w-[300px]">
+              <TurnstileWidget
+                siteKey={siteKey}
+                resetSignal={resetSignal}
+                onTokenChange={handleToken}
+              />
+            </div>
+          )}
+        </div>
 
         {status === "success" && (
           <p role="status" className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
