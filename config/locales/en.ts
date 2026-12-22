@@ -1,11 +1,11 @@
 export const siteMetadata = {
   title: "Nahiyan Kamal — Senior Fullstack and AI Engineer",
   description:
-    "Personal portfolio of Nahiyan Kamal, a Senior Fullstack and AI Engineer based in Munich.",
+    "Personal portfolio of Nahiyan Kamal, a Senior Fullstack and AI Engineer based in Berlin.",
 };
 
 export const homeContent = {
-  location: "Munich, Germany",
+  location: "Berlin, Germany",
   title: "Hey, I'm Nahiyan!",
   introduction:
     "I'm a Senior Fullstack and AI Engineer who builds reliable web and mobile products with TypeScript, React, React Native, and Node.js.",
@@ -26,7 +26,7 @@ export const privacyContent = {
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Munich, Germany, is responsible for this website.\nEmail: contact.nahiyan.umpire330@simplelogin.com\nContact form:",
+        "Nahiyan Kamal, Berlin, Germany, is responsible for this website.\nEmail: contact.nahiyan.umpire330@simplelogin.com\nContact form:",
       link: { href: "/contact", label: "Send me a message", suffix: "" },
     },
     {
@@ -148,7 +148,7 @@ export const aboutContent = {
         { text: "I'm Nahiyan, a " },
         { text: "Senior Fullstack and AI Engineer", href: "/work" },
         {
-          text: " based in Munich. 👨‍💻 I build web, mobile, backend, payment, authentication, and travel products used at scale.",
+          text: " based in Berlin. 👨‍💻 I build web, mobile, backend, payment, authentication, and travel products used at scale.",
         },
       ],
     },
