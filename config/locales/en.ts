@@ -21,7 +21,7 @@ export const privacyContent = {
   title: "Privacy policy",
   introduction:
     "This site does not use tracking cookies, analytics, or ads. This page explains what data is processed when you visit it or use the contact form.",
-  lastUpdated: "Last updated: December 19, 2026",
+  lastUpdated: "Last updated: December 22, 2026",
   sections: [
     {
       title: "Who is responsible",
