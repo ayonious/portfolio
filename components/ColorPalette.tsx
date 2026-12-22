@@ -28,6 +28,15 @@ export default function ColorPalette() {
 
     setAccent(initialAccent);
     applyAccent(initialAccent);
+
+    // The header and menu each render a palette: follow the page so neither goes stale.
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      const current = root.dataset.accent ?? null;
+      if (isAccent(current)) setAccent(current);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-accent"] });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {

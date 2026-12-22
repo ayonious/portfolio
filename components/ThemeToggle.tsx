@@ -28,6 +28,14 @@ export default function ThemeToggle() {
 
     setTheme(initialTheme);
     applyTheme(initialTheme);
+
+    // The header and menu each render a toggle: follow the page so neither goes stale.
+    const root = document.documentElement;
+    const observer = new MutationObserver(() =>
+      setTheme(root.classList.contains("dark") ? "dark" : "light"),
+    );
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {

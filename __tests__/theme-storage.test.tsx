@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, jest } from "@jest/globals";
 import ThemeToggle from "../components/ThemeToggle";
 import ColorPalette from "../components/ColorPalette";
@@ -31,5 +31,19 @@ describe("theme storage", () => {
     expect(window.localStorage.getItem("theme")).toBeNull();
     expect(window.localStorage.getItem("accent")).toBe("pink");
     window.history.pushState({}, "", "/");
+  });
+
+  it("keeps two toggles and palettes in step", async () => {
+    window.localStorage.clear();
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
+    render(<><ThemeToggle /><ColorPalette /><ThemeToggle /><ColorPalette /></>);
+
+    fireEvent.click(screen.getAllByRole("button", { name: /^Switch to/ })[0]);
+    await waitFor(() =>
+      expect(screen.getAllByRole("button", { name: "Switch to light theme" })).toHaveLength(2),
+    );
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Switch to light theme" })[1]);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });
