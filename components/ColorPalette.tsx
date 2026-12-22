@@ -19,11 +19,24 @@ export default function ColorPalette() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // A ?color= link wins over the saved choice for this visit, without being saved.
+    const urlAccent = new URLSearchParams(window.location.search).get("color");
     const savedAccent = window.localStorage.getItem("accent");
-    const initialAccent = isAccent(savedAccent) ? savedAccent : "blue";
+    const initialAccent = isAccent(urlAccent)
+      ? urlAccent
+      : isAccent(savedAccent) ? savedAccent : "blue";
 
     setAccent(initialAccent);
     applyAccent(initialAccent);
+
+    // The header and menu each render a palette: follow the page so neither goes stale.
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      const current = root.dataset.accent ?? null;
+      if (isAccent(current)) setAccent(current);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["data-accent"] });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
