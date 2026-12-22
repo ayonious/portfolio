@@ -18,4 +18,18 @@ describe("theme storage", () => {
     expect(window.localStorage.getItem("theme")).toBe("dark");
     expect(window.localStorage.getItem("accent")).toBe("green");
   });
+
+  it("uses theme and color from the URL without saving them", () => {
+    window.localStorage.clear();
+    window.localStorage.setItem("accent", "pink");
+    window.history.pushState({}, "", "/?theme=dark&color=amber");
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
+    render(<><ThemeToggle /><ColorPalette /></>);
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.dataset.accent).toBe("amber");
+    expect(window.localStorage.getItem("theme")).toBeNull();
+    expect(window.localStorage.getItem("accent")).toBe("pink");
+    window.history.pushState({}, "", "/");
+  });
 });

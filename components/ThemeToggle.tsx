@@ -15,7 +15,9 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("theme");
+    // A ?theme= link wins over the saved choice for this visit, without being saved.
+    const urlTheme = new URLSearchParams(window.location.search).get("theme");
+    const savedTheme = urlTheme ?? window.localStorage.getItem("theme");
     const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)")
       .matches
       ? "dark"
