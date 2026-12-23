@@ -16,13 +16,13 @@ The tools behind the portfolio help keep the site easy to update, consistent to 
 
 | Tool | Why it’s used here |
 | --- | --- |
-| [Next.js](https://nextjs.org/) & [React](https://react.dev/) | Reusable components keep the pages consistent, while static page generation suits the portfolio’s mostly informational content. The contact form’s server endpoint lives in the same project. |
+| [Next.js](https://nextjs.org/) & [React](https://react.dev/) | Reusable components keep the pages consistent, while static page generation suits the portfolio’s mostly informational content. |
 | [TypeScript](https://www.typescriptlang.org/) | Checks the shape of page content and component inputs to catch mistakes before they reach the website. |
 | [Tailwind CSS](https://tailwindcss.com/) | Makes responsive layouts easy to adjust and keeps spacing, typography, and colors consistent without generating styles in the browser. |
 | [Jest](https://jestjs.io/) & [Testing Library](https://testing-library.com/) | Check components through the content and interactions visitors use, helping catch regressions when the site changes. |
 | [Cypress](https://www.cypress.io/) | Tests visitor journeys in a browser to check that pages and interactions work together. |
 | [Storybook](https://storybook.js.org/) & [Vite](https://vite.dev/) | Provide a separate component workshop for reviewing individual UI states, themes, and palettes. Vite serves and builds that workshop. |
-| [Vercel](https://vercel.com/) | Hosts the portfolio and runs the contact form’s server endpoint without a separate backend service to maintain. |
+| [Vercel](https://vercel.com/) | Hosts the portfolio and builds a preview for every pull request. |
 | [Yarn](https://yarnpkg.com/) | Keeps dependency installation and development commands consistent across local work and automated builds. |
 | [Simple Icons](https://simpleicons.org/) | Supplies recognizable brand and technology marks from one shared icon collection. |
 
@@ -49,96 +49,14 @@ Setup, development, testing, and deployment notes are tucked away below. Expand 
 <details>
 <summary>Run locally</summary>
 
-Install the project dependencies, copy the example environment configuration,
-and start the Next.js development server:
+Install the project dependencies and start the Next.js development server:
 
 ```sh
 yarn install
-cp .env.example .env.local
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The example environment
-file uses Cloudflare Turnstile's official sandbox credentials, so the contact
-form can complete bot verification on localhost:
-
-```env
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
-TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
-```
-
-This sitekey and secret key combination always returns a successful test
-verification. It must only be used locally or in automated tests. To test the
-failure path, Cloudflare also provides the always-fail sitekey
-`2x00000000000000000000AB` and secret key
-`2x0000000000000000000000000000000AA`.
-
-The application does not trust the browser result by itself. `/api/contact`
-sends every token to Cloudflare's Siteverify endpoint and continues to Resend
-only when Cloudflare returns the boolean response `success: true`. Invalid,
-expired, reused, malformed, and unverifiable tokens stop before an email is
-sent.
-
-Sending an actual email locally still requires a valid `RESEND_API_KEY`,
-`RESEND_FROM_EMAIL`, and `CONTACT_EMAIL` in `.env.local`. Restart `yarn dev`
-after changing environment variables.
-
-</details>
-
-<details>
-<summary>Contact form setup</summary>
-
-The About me form uses Cloudflare Turnstile for bot verification, a Next.js
-Route Handler for server-side validation, and the Resend API to deliver messages
-to the configured recipient. The route at `/api/contact` is deployed
-automatically as an on-demand Vercel Function, so no separate backend or
-always-running server is required. A Vercel Firewall rate-limit rule protects
-the endpoint before excessive requests reach the Function.
-
-Create an API key in the Resend dashboard under **API Keys**. A key with
-**Sending access** is sufficient. Copy `.env.example` to `.env.local` for local
-development and configure these values:
-
-```env
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_public_site_key
-TURNSTILE_SECRET_KEY=your_private_secret_key
-RESEND_API_KEY=re_your_api_key
-RESEND_FROM_EMAIL=onboarding@resend.dev
-CONTACT_EMAIL=your-address@gmail.com
-```
-
-- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` identifies the Turnstile widget in the
-  browser. It is intentionally public.
-- `TURNSTILE_SECRET_KEY` stays inside the Vercel Function and authenticates
-  server-side token verification with Cloudflare.
-- `RESEND_API_KEY` authenticates the server when it calls Resend. Keep it secret
-  and never expose it through a `NEXT_PUBLIC_` variable or commit it to Git.
-- `RESEND_FROM_EMAIL` is the technical sender required for every email. Use
-  `onboarding@resend.dev` while testing without a custom domain. If a domain is
-  added and verified later, replace it with an address such as
-  `Portfolio <hello@example.com>`.
-- `CONTACT_EMAIL` is the inbox that receives contact-form messages and can be a
-  Gmail address. The visitor's submitted email is used as the reply-to address,
-  so replying in Gmail sends the response to the visitor.
-
-Create a Managed Turnstile widget in the Cloudflare dashboard and add the stable
-Vercel hostname as an allowed hostname. For local development and automated
-tests, `.env.example` contains Cloudflare's official always-pass test keys. Do
-not use those test keys in production.
-
-For deployment, open **Vercel → Project → Settings → Environment Variables**,
-add all five variables, and enable them for Production and Preview as needed.
-Redeploy after saving them because new environment variables do not affect an
-existing deployment. The Function validates each temporary Turnstile token with
-Cloudflare before it calls Resend. Tokens are single-use and expire after five
-minutes. Rate limiting is configured in Vercel rather than in application code,
-so rejected requests are stopped before the Function executes.
-
-The Vercel Function starts when someone submits the form and stops after the
-request finishes. Warm requests are usually immediate; a cold start can add a
-short delay. Resend's testing sender may restrict delivery to the email address
-associated with the Resend account. A verified custom domain is required later
-for unrestricted production sending.
+Open [http://localhost:3000](http://localhost:3000).
 
 </details>
 
@@ -202,7 +120,7 @@ component, with named stories for its different scenarios—for example, `compon
 
 Stories focus on simple presentational components: badges, tags, project and work cards, certifications, skill groups, book lists, and the
 home introduction. `SidebarIcons` includes one labeled gallery for all icons. Examples reuse configured content and need no network or service mocks.
-Forms, verification widgets, navigation, theme controls, scroll behavior, and
+Navigation, theme controls, scroll behavior, and
 larger project groups are outside this Storybook's scope.
 
 Build the standalone static site with:
@@ -230,7 +148,6 @@ Click **Deploy** to get a shareable Storybook URL. Future pushes to that project
 production branch rebuild the stories, and pull requests can receive preview
 URLs. Configure these overrides on the new Storybook project; the portfolio's
 existing Vercel project continues to use `yarn build` and the Next.js preset.
-Storybook does not require the contact form's email or Turnstile secrets.
 
 See [Storybook's Next.js/Vite guide](https://storybook.js.org/docs/get-started/frameworks/nextjs-vite)
 and [Vercel's build settings](https://vercel.com/docs/builds/configure-a-build).

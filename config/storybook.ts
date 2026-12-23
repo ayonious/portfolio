@@ -9,6 +9,8 @@ export const storyContent = {
     headingsTitle: "Heading links",
     metricsTitle: "Metric badges",
   },
+  buttonLabel: "Send message",
+  buttonBusyLabel: "Sending…",
   buttonTooltip: "Send your message directly to my inbox.",
   metric: { icon: "GitHub", label: "47 GitHub stars", symbol: "★", children: "47" },
   downloadStat: openSourceProjectsConfig.organization.downloadStat,

@@ -5,7 +5,7 @@ import ProjectStars from "./projects/ProjectStars";
 import NpmDownloads from "./projects/NpmDownloads";
 import BrandIcon from "./BrandIcon";
 import { storyContent } from "../config/storybook";
-import { aboutContent, linkContent } from "../config/siteContent";
+import { linkContent } from "../config/siteContent";
 import { workHistory } from "../config/workHistory";
 import { programmingBooks } from "../config/books";
 import { certifications } from "../config/certifications";
@@ -24,9 +24,9 @@ function SharedComponents() {
       <section>
         <h2 className="text-2xl font-bold">{content.buttonsTitle}</h2>
         <div className="mt-12 flex flex-wrap items-center gap-5">
-          <Button tooltip={storyContent.buttonTooltip}>{aboutContent.contactForm.submitLabel}</Button>
-          <Button disabled>{aboutContent.contactForm.submitLabel}</Button>
-          <Button disabled>{aboutContent.contactForm.sendingLabel}</Button>
+          <Button tooltip={storyContent.buttonTooltip}>{storyContent.buttonLabel}</Button>
+          <Button disabled>{storyContent.buttonLabel}</Button>
+          <Button disabled>{storyContent.buttonBusyLabel}</Button>
           <Button href={storyContent.packageProject.demoUrl!} target="_blank" rel="noreferrer" tooltip={storyContent.packageProject.demoLabel}>
             {storyContent.packageProject.demoLabel}
           </Button>

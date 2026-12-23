@@ -1,3 +1,5 @@
+const contactEmail = "contact.nahiyan.umpire330@simplelogin.com";
+
 export const siteMetadata = {
   title: "Nahiyan Kamal — Senior Fullstack and AI Engineer",
   description:
@@ -20,14 +22,14 @@ export const homeContent = {
 export const privacyContent = {
   title: "Privacy policy",
   introduction:
-    "This site does not use tracking cookies, analytics, or ads. This page explains what data is processed when you visit it or use the contact form.",
-  lastUpdated: "Last updated: December 22, 2026",
+    "This site does not use tracking cookies, analytics, or ads. This page explains what data is processed when you visit it or email me.",
+  lastUpdated: "Last updated: December 24, 2026",
   sections: [
     {
       title: "Who is responsible",
       description:
-        "Nahiyan Kamal, Berlin, Germany, is responsible for this website.\nEmail: contact.nahiyan.umpire330@simplelogin.com\nContact form:",
-      link: { href: "/contact", label: "Send me a message", suffix: "" },
+        "Nahiyan Kamal, Berlin, Germany, is responsible for this website.\nEmail:",
+      link: { href: `mailto:${contactEmail}`, label: contactEmail, suffix: "" },
     },
     {
       title: "Email forwarding by SimpleLogin",
@@ -36,6 +38,7 @@ export const privacyContent = {
         { label: "Purpose", value: "My contact email mentioned above is a SimpleLogin alias that forwards emails to my personal inbox." },
         { label: "Data", value: "Your email address and your message" },
         { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
+        { label: "Retention", value: "I delete your data when the conversation is finished, unless I must keep it by law." },
         { label: "International transfers", value: "Switzerland has an EU adequacy decision (Art. 45 GDPR)." },
       ],
     },
@@ -48,29 +51,6 @@ export const privacyContent = {
         { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
         { label: "Retention", value: "Server logs are kept only for a short period and deleted according to Vercel's retention policy." },
         { label: "International transfers", value: "Vercel participates in the EU-US Data Privacy Framework." },
-      ],
-    },
-    {
-      title: "Contact form and Resend",
-      details: [
-        { label: "Providers", value: "Vercel receives the form, Resend, an email service in the USA, delivers your message to my Gmail inbox, and Google stores it." },
-        { label: "Purpose", value: "To receive your message and reply to you" },
-        { label: "Data", value: "Your message and, if you provide them, your name and email address" },
-        { label: "Required", value: "Only the message. Name and email are optional, but without an email I cannot reply." },
-        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
-        { label: "Retention", value: "I delete your data when the conversation is finished, unless I must keep it by law. Resend and Google keep and delete their copies according to their own retention policies." },
-        { label: "International transfers", value: "Resend and Google participate in the EU-US Data Privacy Framework, and Resend also uses the EU Standard Contractual Clauses." },
-      ],
-    },
-    {
-      title: "Spam protection by Cloudflare Turnstile",
-      details: [
-        { label: "Provider", value: "Cloudflare, USA" },
-        { label: "Purpose", value: "To block automated spam on the contact form" },
-        { label: "When", value: "Only when you click “Send message”" },
-        { label: "Data", value: "Your IP address and browser signals, used to check that you are human. Cloudflare also uses these signals, as its own controller, to improve its bot detection." },
-        { label: "Legal basis", value: "Legitimate interest, Art. 6(1)(f) GDPR" },
-        { label: "International transfers", value: "Cloudflare participates in the EU-US Data Privacy Framework." },
       ],
     },
     {
@@ -90,7 +70,7 @@ export const privacyContent = {
     {
       title: "Right to object",
       description:
-        "You can object at any time, for reasons arising from your particular situation, to processing based on legitimate interest (Art. 21 GDPR). Just email me or use the contact form.",
+        "You can object at any time, for reasons arising from your particular situation, to processing based on legitimate interest (Art. 21 GDPR). Just email me.",
     },
   ],
 };
@@ -134,7 +114,7 @@ export const sidebarContent = {
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/nahiyan-k-0782743a",
     },
-    { label: "Mail", url: "/contact" },
+    { label: "Mail", url: `mailto:${contactEmail}` },
   ],
   footerCredit: "Made with ❤️ by Nahiyan",
   footerLinks: [{ href: "/privacy", label: "Privacy policy" }],
@@ -177,25 +157,9 @@ export const aboutContent = {
     src: "/images/nahiyan-cartoon-profile.webp",
     alt: "Cartoon portrait of Nahiyan K at a black-sand beach",
   },
-  contactForm: {
-    title: "Send me a message",
-    nameLabel: "Name (optional)",
-    emailLabel: "Email (required only if you want me to reach out to you)",
-    messageLabel: "Message",
-    submitLabel: "Send message",
-    verifyingLabel: "Checking…",
-    sendingLabel: "Sending…",
-    successMessage: "Thanks — your message has been sent.",
-    errorMessage: "Your message could not be sent. Please try again.",
-    verificationNotice:
-      "When you click “Send message”, Cloudflare Turnstile checks that you are not a bot. Details in the",
-    privacyLinkLabel: "privacy policy",
-    verificationUnavailable:
-      "The contact form verification is not configured yet.",
-  },
   contactCard: {
     title: "Send me a message",
-    href: "/contact",
+    href: `mailto:${contactEmail}`,
   },
   profilesTitle: "Connect with me on other social platforms",
   profiles: [
@@ -279,32 +243,17 @@ export const pageContent = {
 export const aboutSiteContent = {
   title: "About this site",
   introduction:
-    "This portfolio is built with open-source software and is designed to adapt to phones, tablets, and desktop screens. The layout, navigation, and contact form adjust to the space available. Thank you to the maintainers and contributors behind every package that makes it possible.",
+    "This portfolio is built with open-source software and is designed to adapt to phones, tablets, and desktop screens. The layout and navigation adjust to the space available. Thank you to the maintainers and contributors behind every package that makes it possible.",
   majorTitle: "Major technologies",
   deployment: {
-    title: "Deployment and contact delivery",
+    title: "Deployment",
     introduction:
-      "The portfolio and its contact workflow are deployed together on Vercel.",
+      "The portfolio is deployed on Vercel.",
     details: [
       {
         title: "Vercel hosting",
         description:
           "Vercel builds and hosts the Next.js application, including production deployments and preview deployments for pull requests.",
-      },
-      {
-        title: "Vercel Function",
-        description:
-          "The /api/contact Route Handler becomes an on-demand Vercel Function. It starts when the form is submitted, validates the request, and stops after the request finishes. A Vercel Firewall rate-limit rule protects the endpoint before excessive requests reach the Function.",
-      },
-      {
-        title: "Resend email delivery",
-        description:
-          "The server-side Function uses a private Resend API key to send the submitted name, email address, and message to the configured contact inbox. The visitor's address is used as the reply-to address.",
-      },
-      {
-        title: "Cloudflare Turnstile",
-        description:
-          "Cloudflare Turnstile helps protect the contact form from automated spam. It usually checks your browser automatically and may ask you to tick a checkbox. Before sending your message, the site checks that this verification passed. This helps keep unwanted messages out of my inbox.",
       },
     ],
   },

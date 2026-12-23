@@ -104,11 +104,9 @@ for (const viewport of [
       cy.contains("h1", "About me").should("be.visible");
     });
 
-    it("opens the contact form from the sidebar mail button", () => {
+    it("links the sidebar mail button to an email address", () => {
       openNavigation();
-      cy.get('#profile-sidebar a[href="/contact"]').should("be.visible").click();
-      cy.location("pathname").should("equal", "/contact");
-      cy.contains("h1", "Send me a message").should("be.visible");
+      cy.get('#profile-sidebar a[href^="mailto:"]').should("be.visible");
     });
 
     it("opens the privacy policy from the sidebar footer", () => {

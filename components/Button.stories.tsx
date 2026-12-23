@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import Button from "./Button";
-import { aboutContent } from "../config/siteContent";
 import { storyContent } from "../config/storybook";
 
 const meta = {
   title: "Shared/Button",
   component: Button,
   tags: ["autodocs"],
-  args: { children: aboutContent.contactForm.submitLabel, onClick: fn() },
+  args: { children: storyContent.buttonLabel, onClick: fn() },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -36,7 +35,7 @@ export const Disabled: Story = {
   },
 };
 export const Sending: Story = {
-  args: { disabled: true, children: aboutContent.contactForm.sendingLabel },
+  args: { disabled: true, children: storyContent.buttonBusyLabel },
 };
 export const ExternalLink: Story = {
   args: {
@@ -59,7 +58,7 @@ export const HoverTooltip: Story = {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button");
     const tooltip = canvas.getByText(storyContent.buttonTooltip);
-    await expect(button).toHaveAccessibleName(aboutContent.contactForm.submitLabel);
+    await expect(button).toHaveAccessibleName(storyContent.buttonLabel);
     await expect(tooltip).toHaveStyle({ opacity: "0" });
     await userEvent.hover(button);
     await waitFor(() => expect(tooltip).toHaveStyle({ opacity: "1" }));

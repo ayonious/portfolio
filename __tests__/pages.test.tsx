@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "@jest/globals";
 import HomePage from "../app/page";
 import AboutPage from "../app/about/page";
-import ContactPage from "../app/contact/page";
 import AboutThisSitePage from "../app/about-this-site/page";
 import AiPage from "../app/ai/page";
 import BlogPage from "../app/blog/page";
@@ -31,7 +30,8 @@ describe("site pages", () => {
     render(<PrivacyPage />);
 
     expect(screen.getByRole("heading", { name: "Privacy policy" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: /Contact form and Resend/ })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Email forwarding by SimpleLogin/ })).toBeTruthy();
+    expect(screen.queryByText(/contact form|Resend|Turnstile/i)).toBeNull();
     expect(screen.getByRole("heading", { name: /Your rights/ })).toBeTruthy();
   });
 
@@ -42,7 +42,7 @@ describe("site pages", () => {
     expect(screen.getByText(/complain to a data protection authority\./)).toBeTruthy();
     expect(screen.getByText(privacyContent.lastUpdated)).toBeTruthy();
     expect(screen.queryByText(/BayLDA/)).toBeNull();
-    expect(screen.getAllByText("Legal basis")).toHaveLength(4);
+    expect(screen.getAllByText("Legal basis")).toHaveLength(2);
   });
 
   it("describes the project on the about page", () => {
@@ -50,17 +50,7 @@ describe("site pages", () => {
 
     expect(screen.getByRole("heading", { name: "About me" })).toBeTruthy();
     expect(screen.getByText(/Senior Fullstack and AI Engineer/i)).toBeTruthy();
-    expect(screen.queryByLabelText("Message")).toBeNull();
-    expect(screen.getByRole("link", { name: /^Send me a message/ })).toHaveAttribute("href", "/contact");
-  });
-
-  it("shows the contact form on its own page", () => {
-    render(<ContactPage />);
-
-    expect(screen.getByRole("heading", { level: 1, name: "Send me a message" })).toBeTruthy();
-    expect(screen.getByLabelText(/^Name/)).toBeTruthy();
-    expect(screen.getByLabelText(/^Email/)).toBeTruthy();
-    expect(screen.getByLabelText("Message")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /^Send me a message/ })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
   });
 
   it("documents the site dependencies and reuse guidance", () => {
