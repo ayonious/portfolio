@@ -159,11 +159,7 @@ export const aboutContent = {
     src: "/images/nahiyan-cartoon-profile.webp",
     alt: "Cartoon portrait of Nahiyan K at a black-sand beach",
   },
-  contactCard: {
-    title: "Send me a message",
-    href: `mailto:${contactEmail}`,
-  },
-  profilesTitle: "Connect with me on other social platforms",
+  profilesTitle: "Connect with me",
   profiles: [
     {
       name: "LinkedIn",
@@ -176,6 +172,12 @@ export const aboutContent = {
       emoji: "💻",
       description: "My personal projects and open-source contributions.",
       url: "https://github.com/ayonious",
+    },
+    {
+      name: "Email",
+      emoji: "✉️",
+      description: contactEmail,
+      url: `mailto:${contactEmail}`,
     },
   ],
 };

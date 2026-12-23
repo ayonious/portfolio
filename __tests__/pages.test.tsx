@@ -50,7 +50,7 @@ describe("site pages", () => {
 
     expect(screen.getByRole("heading", { name: "About me" })).toBeTruthy();
     expect(screen.getByText(/Senior Fullstack and AI Engineer/i)).toBeTruthy();
-    expect(screen.getByRole("link", { name: /^Send me a message/ })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
+    expect(screen.getByRole("link", { name: /^Email.*@simplelogin\.com/ })).toHaveAttribute("href", expect.stringMatching(/^mailto:/));
   });
 
   it("documents the site dependencies and reuse guidance", () => {

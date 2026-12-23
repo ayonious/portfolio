@@ -215,7 +215,7 @@ export default function BrandIcon({ name, className = "h-5 w-5" }: BrandIconProp
     return <WrenchIcon className={className} />;
   }
 
-  if (name === "email login") {
+  if (name === "email login" || name === "Email") {
     return <MailIcon className={className} />;
   }
 
