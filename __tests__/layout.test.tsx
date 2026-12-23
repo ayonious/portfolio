@@ -8,6 +8,7 @@ describe("root layout", () => {
       title: "Nahiyan Kamal — Senior Fullstack and AI Engineer",
       description:
         "Personal portfolio of Nahiyan Kamal, a Senior Fullstack and AI Engineer based in Berlin.",
+      robots: { index: false, follow: false },
     });
   });
 

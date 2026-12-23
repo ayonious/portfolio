@@ -4,6 +4,8 @@ export const siteMetadata = {
   title: "Nahiyan Kamal — Senior Fullstack and AI Engineer",
   description:
     "Personal portfolio of Nahiyan Kamal, a Senior Fullstack and AI Engineer based in Berlin.",
+  // Ask every crawler not to index pages or follow their links.
+  robots: { index: false, follow: false },
 };
 
 export const homeContent = {
