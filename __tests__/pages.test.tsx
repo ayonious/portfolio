@@ -11,6 +11,7 @@ import ReadingPage from "../app/reading/page";
 import SkillsPage from "../app/skills/page";
 import WorkHistoryPage from "../app/work/page";
 import PrivacyPage from "../app/privacy/page";
+import NotFoundPage from "../app/not-found";
 import { privacyContent } from "../config/siteContent";
 
 describe("site pages", () => {
@@ -75,6 +76,13 @@ describe("site pages", () => {
     expect(screen.getByText("LlamaIndex")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "AI frameworks" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Hugging Face AI Agents" }).getAttribute("href")).toBe("https://huggingface.co/learn/agents-course");
+  });
+
+  it("links home from the not found page", () => {
+    render(<NotFoundPage />);
+
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Back to the homepage →" })).toHaveAttribute("href", "/");
   });
 
   it("shows the blog introduction", () => {

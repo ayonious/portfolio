@@ -242,6 +242,11 @@ export const pageContent = {
     linkLabel: "Visit my blog ↗",
     url: "https://ayonious.github.io/that-it-guy-tech-blog",
   },
+  notFound: {
+    title: "Page not found",
+    introduction: "This page doesn't exist or has moved.",
+    homeLabel: "Back to the homepage →",
+  },
 };
 
 export const aboutSiteContent = {
